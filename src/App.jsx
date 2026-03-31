@@ -8,13 +8,6 @@ function App() {
 
   return (
     <>
-      {/* Animated Background */}
-      <div className="app-background">
-        <div className="blur-orb blur-orb--purple" />
-        <div className="blur-orb blur-orb--blue" />
-        <div className="blur-orb blur-orb--pink" />
-      </div>
-
       {/* Routes with Page Transitions */}
       <div style={{ position: 'relative', zIndex: 1, minHeight: '100vh' }}>
         <AnimatePresence mode="wait">

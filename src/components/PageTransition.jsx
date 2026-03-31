@@ -3,28 +3,22 @@ import { motion } from 'framer-motion';
 const pageVariants = {
   initial: {
     opacity: 0,
-    scale: 0.92,
-    filter: 'blur(10px)',
-    y: 40,
+    y: 12,
   },
   animate: {
     opacity: 1,
-    scale: 1,
-    filter: 'blur(0px)',
     y: 0,
     transition: {
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 0.4,
+      ease: [0.16, 1, 0.3, 1],
     },
   },
   exit: {
     opacity: 0,
-    scale: 0.95,
-    filter: 'blur(8px)',
-    y: -30,
+    y: -12,
     transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 0.25,
+      ease: [0.16, 1, 0.3, 1],
     },
   },
 };

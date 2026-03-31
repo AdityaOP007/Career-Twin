@@ -1,0 +1,13 @@
+﻿
+> ai-twin-system-frontend@0.0.0 lint
+> eslint .
+
+
+D:\AI twin system Frontend\src\components\PageTransition.jsx
+  1:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\AI twin system Frontend\src\pages\LoginPage.jsx
+  3:10  error  'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+Γ£û 2 problems (2 errors, 0 warnings)
+

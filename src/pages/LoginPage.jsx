@@ -1,25 +1,25 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence, useScroll, useTransform, animate, useInView } from 'framer-motion';
+import { motion, AnimatePresence, animate, useInView } from 'framer-motion';
 import './LoginPage.css';
 
-// Centralized animation config matching GitHub's specs
+// Centralized animation config — GitHub-style scroll reveal
 const motionConfig = {
-  initial: { opacity: 0, y: 15 },
+  initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-50px" },
-  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
 };
 
 const staggerContainer = {
   initial: { opacity: 0 },
   whileInView: { opacity: 1 },
-  viewport: { once: true, margin: "-50px" },
-  transition: { staggerChildren: 0.08 }
+  viewport: { once: true, margin: "-60px" },
+  transition: { staggerChildren: 0.12 }
 };
 
 const staggerItem = {
-  initial: { opacity: 0, y: 15 },
+  initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
 };
@@ -62,10 +62,7 @@ export default function LoginPage() {
     return () => { document.body.style.overflow = 'auto'; };
   }, [showLogin]);
 
-  // Gentle scroll fading for hero
-  const { scrollY } = useScroll();
-  const heroOpacity = useTransform(scrollY, [0, 400], [1, 0]);
-  const heroY = useTransform(scrollY, [0, 400], [0, -40]);
+
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
@@ -81,8 +78,6 @@ export default function LoginPage() {
 
   return (
     <div className="login-page">
-      {/* Background Texture Overlay */}
-      <div className="noise-bg"></div>
 
       {/* ===== Navbar ===== */}
       <motion.nav
@@ -93,9 +88,11 @@ export default function LoginPage() {
       >
         <div className="nav-left">
           <a href="#" className="nav-logo">
-            <svg height="32" viewBox="0 0 16 16" width="32" fill="currentColor">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-            </svg>
+            <img 
+              src="/logo.png" 
+              alt="Digital Twin Logo" 
+              className="nav-logo-img" 
+            />
             <span className="nav-logo-text">Digital Twin</span>
           </a>
         </div>
@@ -111,10 +108,11 @@ export default function LoginPage() {
 
       {/* ===== Hero Section ===== */}
       <div className="hero-container">
-        <div className="hero-glow-bg"></div>
         <motion.div
           className="hero-section"
-          style={{ opacity: heroOpacity, y: heroY }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
         >
 
 
@@ -346,6 +344,17 @@ export default function LoginPage() {
           </motion.div>
         </section>
 
+        {/* GitHub-style vertical connector */}
+        <div className="section-connector">
+          <motion.div 
+            className="connector-line"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, margin: "-20px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          />
+        </div>
+
         {/* ===== How It Works ===== */}
         <section className="section-container">
           <motion.h2 className="section-title" {...motionConfig} transition={{ ...motionConfig.transition, delay: 0.1 }}>
@@ -364,7 +373,7 @@ export default function LoginPage() {
                   key={step.id}
                   className="step-card"
                   {...motionConfig}
-                  transition={{ ...motionConfig.transition, delay: 0.1 + (idx * 0.08) }}
+                  transition={{ ...motionConfig.transition, delay: 0.15 + (idx * 0.12) }}
                 >
                   <div className="step-badge-wrapper">
                     <div className="step-node"></div>
@@ -377,6 +386,17 @@ export default function LoginPage() {
             </div>
           </div>
         </section>
+
+        {/* GitHub-style vertical connector */}
+        <div className="section-connector">
+          <motion.div 
+            className="connector-line"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, margin: "-20px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          />
+        </div>
 
         {/* ===== Features Highlights ===== */}
         <section className="section-container">
@@ -395,7 +415,7 @@ export default function LoginPage() {
                 key={idx}
                 className="feature-card"
                 {...motionConfig}
-                transition={{ ...motionConfig.transition, delay: 0.1 + (idx * 0.08) }}
+                transition={{ ...motionConfig.transition, delay: 0.15 + (idx * 0.12) }}
               >
                 <div className="feature-icon-wrapper">
                   <svg fill="currentColor" viewBox="0 0 16 16" width="24" height="24"><path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"></path></svg>
@@ -418,7 +438,7 @@ export default function LoginPage() {
             <h2>Stop guessing your career path.</h2>
             <p>Gain absolute clarity and join the developers engineering their future.</p>
             <button
-              className="hero-btn-primary cta-pulse"
+              className="hero-btn-primary"
               onClick={() => { setIsLogin(false); setShowLogin(true); }}
             >
               Start building
