@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, animate, useInView } from 'framer-motion';
 import './LoginPage.css';
 
@@ -25,6 +26,7 @@ const staggerItem = {
 };
 
 export default function LoginPage() {
+  const navigate = useNavigate();
   const [showLogin, setShowLogin] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,6 +34,7 @@ export default function LoginPage() {
 
   // Dashboard Tab State
   const [activeTab, setActiveTab] = useState('Overview');
+  const [showFeatures, setShowFeatures] = useState(false);
   const dashboardTabs = ['Overview', 'Roadmap', 'Skill Gaps'];
 
   // Dashboard Score Counting
@@ -72,7 +75,7 @@ export default function LoginPage() {
     setTimeout(() => {
       setIsSubmitting(false);
       setShowLogin(false);
-      alert(isLogin ? "Simulated Login Success!" : "Simulated Sign Up Success!");
+      navigate('/profile-creation');
     }, 1200);
   };
 
@@ -94,6 +97,62 @@ export default function LoginPage() {
               className="nav-logo-img" 
             />
             <span className="nav-logo-text">Digital Twin</span>
+          </a>
+
+          <div 
+            className="nav-feature-container"
+            onMouseEnter={() => setShowFeatures(true)}
+            onMouseLeave={() => setShowFeatures(false)}
+          >
+            <button className="nav-feature-btn">
+              Features
+              <svg 
+                className={`dropdown-chevron ${showFeatures ? 'open' : ''}`}
+                width="12" 
+                height="12" 
+                viewBox="0 0 12 12" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2"
+              >
+                <path d="M2.5 4.5l3.5 3.5 3.5-3.5" />
+              </svg>
+            </button>
+
+            <AnimatePresence>
+              {showFeatures && (
+                <motion.div 
+                  className="nav-feature-dropdown"
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 5, scale: 0.95 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                >
+                  <div className="dropdown-item">
+                    <div className="dropdown-content">
+                      <h4>Skill gap analyzer</h4>
+                      <p>Identify and bridge your professional gaps.</p>
+                    </div>
+                  </div>
+                  <div className="dropdown-item">
+                    <div className="dropdown-content">
+                      <h4>Roadmap</h4>
+                      <p>Your personalized journey to success.</p>
+                    </div>
+                  </div>
+                  <div className="dropdown-item">
+                    <div className="dropdown-content">
+                      <h4>Progress tracker</h4>
+                      <p>Visualize your daily commitment and growth.</p>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <a href="/README.md" target="_blank" className="nav-link-simple">
+            About Us
           </a>
         </div>
         <div className="nav-right" style={{ display: 'flex', gap: '12px' }}>

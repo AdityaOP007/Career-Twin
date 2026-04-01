@@ -2,6 +2,8 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import PageTransition from './components/PageTransition';
 import LoginPage from './pages/LoginPage';
+import ProfileCreationPage from './pages/ProfileCreationPage';
+import SkillGapPage from './pages/SkillGapPage';
 
 function App() {
   const location = useLocation();
@@ -17,6 +19,22 @@ function App() {
               element={
                 <PageTransition>
                   <LoginPage />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/profile-creation"
+              element={
+                <PageTransition>
+                  <ProfileCreationPage />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/skill-gap"
+              element={
+                <PageTransition>
+                  <SkillGapPage />
                 </PageTransition>
               }
             />

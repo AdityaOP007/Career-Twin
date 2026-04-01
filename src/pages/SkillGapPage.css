@@ -1,0 +1,410 @@
+/* ===== Skill Gap Analyzer Page CSS ===== */
+
+.skill-gap-page {
+  width: 100%;
+  min-height: 200vh; /* Allow enough space for scroll animation */
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.analyzer-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+.analyzer-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 80vh;
+}
+
+.analyzer-heading {
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 40px;
+  letter-spacing: -0.05em;
+}
+
+/* Readiness Card */
+.readiness-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 60px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.02);
+  position: relative;
+  overflow: hidden;
+}
+
+.score-wrapper {
+  flex-shrink: 0;
+  position: relative;
+  width: 240px;
+  height: 240px;
+}
+
+.score-circle {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.score-circle svg {
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: #161b22; /* Dark background matching the image */
+  stroke-width: 12;
+}
+
+.circle-progress {
+  fill: none;
+  stroke-linecap: butt; /* Flat edges matching the image */
+  stroke-dasharray: 251.2; /* 2 * PI * 40 */
+}
+
+/* Removed pulse-glow animation as requested */
+
+.score-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.score-text .number {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.score-text .label {
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.readiness-info {
+  flex: 1;
+  text-align: left;
+}
+
+.comparison-statement {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 40px;
+  color: var(--text-primary);
+}
+
+.highlight-text {
+  color: var(--blue-light);
+  font-size: 2.5rem;
+}
+
+.role-name {
+  color: var(--green-light);
+  font-family: inherit;
+}
+
+.skills-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.comparison-col h3 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.skill-chip.current {
+  border-color: rgba(88, 166, 255, 0.4);
+  color: var(--blue-light);
+}
+
+.skill-chip.required {
+  border-color: rgba(110, 118, 129, 0.4);
+}
+
+.scroll-down-btn {
+  margin-top: 60px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
+}
+
+.scroll-down-btn:hover {
+  color: var(--blue-light);
+}
+
+/* Gap Analysis Card */
+.gap-analysis-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 60px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+  text-align: left;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.gap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.col-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.col-title.missing { color: #f85149; }
+.col-title.required { color: #2ea043; }
+
+.gap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gap-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gap-item:hover {
+  border-color: var(--border-hover);
+  transform: translateX(10px);
+}
+
+.gap-status {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.gap-item.alert .gap-status {
+  background: rgba(248, 81, 73, 0.1);
+  color: #f85149;
+  border: 1px solid #f85149;
+}
+
+.gap-item.check .gap-status {
+  background: rgba(46, 160, 67, 0.1);
+  color: #2ea043;
+  border: 1px solid #2ea043;
+}
+
+.gap-details h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.gap-details p {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.action-container {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.roadmap-btn {
+  padding: 20px 48px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #f6f8fa;
+  color: #24292f;
+  border: 1px solid rgba(27, 31, 36, 0.15);
+  box-shadow: 0 1px 0 rgba(27, 31, 36, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-glow:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+.primary-glow::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: rotate(45deg);
+  transition: 0.5s;
+}
+
+.primary-glow:hover::after {
+  left: 120%;
+}
+
+@media (max-width: 968px) {
+  .readiness-card {
+    flex-direction: column;
+    padding: 40px 24px;
+  }
+  
+  .gap-grid, .skills-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .score-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+
+  .chatbot-container {
+    right: 32px;
+    bottom: 32px;
+  }
+}
+
+/* Chatbot Floating Icon - Globe Style & Human-Made */
+.chatbot-container {
+  position: fixed;
+  right: 48px;
+  bottom: 48px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  perspective: 1000px; /* Enable 3D rotation */
+}
+
+.chatbot-circle {
+  width: 70px; /* Smaller as requested */
+  height: 70px;
+  background: white; /* Clear background like human-made sketch */
+  border: 1px solid var(--border-color);
+  
+  /* Irregular shape for "human-made" feel */
+  border-radius: 48% 52% 50% 50% / 54% 54% 46% 46%; 
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  overflow: visible;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.chatbot-circle:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.chatbot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.chatbot-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
